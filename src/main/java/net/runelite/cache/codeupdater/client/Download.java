@@ -120,7 +120,7 @@ public class Download
 		{
 			String tag = "oops";
 			Queue<Integer> todo = new ArrayDeque<>();
-			todo.add(0xFF00FF);
+			todo.add(0xFF0000FF);
 			HostSupplier hs = new HostSupplier(!beta.isEmpty());
 			for (int attempt = 0; ; attempt++)
 			{

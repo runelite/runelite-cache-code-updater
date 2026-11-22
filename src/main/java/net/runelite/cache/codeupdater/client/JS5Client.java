@@ -240,7 +240,7 @@ public class JS5Client implements Closeable
 
 	public void enqueueDownload(int index, int archive)
 	{
-		toDownload.add(index << 16 | archive);
+		toDownload.add(index << 24 | archive);
 	}
 
 	public void enqueueRoot()
@@ -255,7 +255,7 @@ public class JS5Client implements Closeable
 		{
 			for (int o : out)
 			{
-				if (o >>> 16 == 255) // We cannot exit with metadata requests out because those can chain other requests
+				if (o >>> 24 == 255) // We cannot exit with metadata requests out because those can chain other requests
 				{
 					return SKIP;
 				}
@@ -287,7 +287,8 @@ public class JS5Client implements Closeable
 				run = true;
 
 				w.writeByte(1);
-				write24(pid);
+				w.writeByte(pid >>> 24);
+				writeArchive(pid & 0xFFFFFF);
 				out.add(pid);
 			}
 
@@ -301,7 +302,7 @@ public class JS5Client implements Closeable
 				}
 
 				int index = r.readUnsignedByte();
-				int archive = r.readUnsignedShort();
+				int archive = readArchive();
 
 				byte compressionType = r.readByte();
 				int len = r.readInt();
@@ -319,7 +320,7 @@ public class JS5Client implements Closeable
 				buffer[3] = (byte) (len >> 8);
 				buffer[4] = (byte) (len);
 
-				int cr = 504;
+				int cr = rev >= 243 ? 503 : 504;
 				for (int ptr = 5; ptr < buffer.length; )
 				{
 					if (cr <= 0)
@@ -344,7 +345,7 @@ public class JS5Client implements Closeable
 					ptr += l;
 				}
 
-				out.remove(index << 16 | archive);
+				out.remove(index << 24 | archive);
 				skip = false;
 
 				handleDownload(index, archive, buffer);
@@ -467,11 +468,28 @@ public class JS5Client implements Closeable
 		return Collections.unmodifiableSet(out);
 	}
 
-	private void write24(int value) throws IOException
+	private void writeArchive(int value) throws IOException
 	{
-		w.writeByte(value >> 16);
+		if (rev >= 243)
+		{
+			w.writeByte(value >> 16);
+		}
 		w.writeByte(value >> 8);
 		w.writeByte(value);
+	}
+
+	private int readArchive() throws IOException
+	{
+		if (rev < 243)
+		{
+			return r.readUnsignedShort();
+		}
+		else
+		{
+			var buf = new byte[3];
+			r.readFully(buf);
+			return (buf[0] & 0xFF) << 16 | (buf[1] & 0xFF) << 8 | (buf[2] & 0xFF);
+		}
 	}
 
 	@Override
