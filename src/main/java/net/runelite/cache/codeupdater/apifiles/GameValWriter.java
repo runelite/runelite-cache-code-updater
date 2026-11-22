@@ -213,6 +213,8 @@ public class GameValWriter
 		simple(mc, "SpotanimID", GameValLoader.SPOTANIMS, id -> null);
 		simple(mc, "VarClientID", GameValLoader.VARCS, id -> null);
 		//simple(mc, "JingleID", GameValLoader.JINGLES, id -> null);
+		simple(mc, "SoundEffectID", GameValLoader.SFX, id -> null);
+		simple(mc, "AmbientSoundID", GameValLoader.AMBIENTSOUND, id -> null);
 
 		new SpriteGameValUpdate(loadGameVals(GameValLoader.SPRITES)).update(mc);
 
