@@ -67,6 +67,15 @@ public class ItemVariationsUpdate
 		{"holy ghrazi rapier", "ghrazi rapier"},
 		{"holy sanguinesti staff", "sanguinesti staff"},
 		{"(holy|sanguine) scythe of vitur", "scythe of vitur"},
+		{"dinhs blazing bulwark", "dinhs bulwark"},
+		{"blazing blowpipe", "toxic blowpipe"},
+		{"twisted ancestral", "ancestral"},
+		{"sanguine torva", "torva"},
+		{"echo venator bow", "venator bow"},
+		{"echo virtus", "virtus"},
+		{"masori assembler max", "assembler max"},
+		{"masori assembler", "avas assembler"},
+		{"(dark|light) infinity (hat|top|bottoms)", "infinity $2"},
 	};
 
 	public static void update() throws IOException
